@@ -1,0 +1,258 @@
+let sel2 = function () {
+    if ($("#wilayah").length) {
+        $('#wilayah').select2({
+            placeholder: 'Ketik nama kecamatan',
+            allowClear: Boolean($(this).data('allow-clear')),
+            ajax: {
+                url: '/referensi/get_wilayah',
+                type: 'get',
+                delay: 1000,
+                dataType: 'json',
+                data: function (term) {
+                    return term;
+                },
+                processResults: function (data) {
+                    return {
+                        results: data
+                    };
+
+                }
+            },
+            placeholder: "Pilih Kecamatan",
+            minimumInputLength: 0
+        })
+            .on("change", function (e) {              
+
+                if ($("#nama_wilayah").length) {
+                    var lastText = $("#wilayah").val();
+                    var kec = lastText.split("|");
+                    $("#nama_wilayah").val(kec[1]);
+                    $("#id_wilayah").val(kec[0]);
+                }
+            });
+
+    }
+    if ($("#wilayah2").length) {
+        $('#wilayah').select2({
+            placeholder: 'Ketik nama kecamatan',
+            allowClear: Boolean($(this).data('allow-clear')),
+            ajax: {
+                url: '/referensi/get_wilayah',
+                type: 'get',
+                delay: 1000,
+                dataType: 'json',
+                data: function (term) {
+                    return term;
+                },
+                processResults: function (data) {
+                    return {
+                        results: data
+                    };
+
+                }
+            },
+            placeholder: "Pilih Kecamatan",
+            minimumInputLength: 0
+        }).on("change", function (e) {              
+               
+        });
+
+    }
+
+    if ($("#select-prodi").length) {
+        $('#select-prodi').select2({ 
+        }).on("change", function (e) {              
+        });
+    }
+
+    if ($("#select-status-pin").length) {
+        $('#select-status-pin').select2({});
+    }
+
+    if ($("#semester").length) {
+        $('#semester').select2({
+            
+        }).on("change", function (e) {              
+
+        });
+    }
+
+};
+
+let users_list = function () {
+    if ($("#users_id").length) {
+        $('#users_id').select2({
+            ajax: {
+                url: '/referensi/get_users',
+                type: 'get',
+                delay: 250,
+                dataType: 'json',
+                data: function (term) {
+                    return term;
+                },
+                processResults: function (data) {
+                    return {
+                        results: data
+                    };
+                }
+            },
+            placeholder: "NIP / Nama",
+            minimumInputLength: 0
+        });
+    }
+};
+
+let dosens_list = function () {
+    if ($(".dosens").length) {
+        $('.dosens').select2({
+            ajax: {
+                url: '/referensi/get_dosens',
+                type: 'get',
+                delay: 250,
+                dataType: 'json',
+                data: function (term) {
+                    return term;
+                },
+                processResults: function (data) {
+                    return {
+                        results: data
+                    };
+                }
+            },
+            placeholder: "NIP / Nama",
+            minimumInputLength: 0
+        }).on("change", function (e) {      
+            
+        });
+    }
+};
+
+let dosens_list_sidebar = function () {
+        $('#dosen_pengampu').select2({
+            dropdownParent: $('#form-input-dosen'),
+            ajax: {
+                url: '/referensi/get_dosens',
+                type: 'get',
+                delay: 250,
+                dataType: 'json',
+                data: function (term) {
+                    return term;
+                },
+                processResults: function (data) {
+                    console.log(data);
+                    return {
+                        results: data
+                    };
+                }
+            },
+            placeholder: "NIP / Nama",
+            minimumInputLength: 3
+        });
+};
+
+let groups_list = function () {
+    if ($("#groups_id").length) {
+        $('#groups_id').select2({
+            ajax: {
+                url: '/referensi/get_groups',
+                type: 'get',
+                delay: 250,
+                dataType: 'json',
+                data: function (term) {
+                    return term;
+                },
+                processResults: function (data) {
+                    return {
+                        results: data
+                    };
+                }
+            },
+            placeholder: "Nama Group",
+            minimumInputLength: 0
+        });
+    }
+};
+
+let number_mask = function () {
+    if ($(".number_mask").length) {
+        var link = $('.number_mask');
+
+        link.change(function () {
+            var id = $(this).attr("id");
+            $.ajax({
+                type: 'post',
+                url: "/referensi/number_mask/1",
+                data: {
+                    val: $(this).val()
+                },
+                success: function (data) {
+                    $('#' + id).val(data);
+                }
+            });
+        });
+
+        link.click(function (e) {
+            e.preventDefault();
+            var id = $(this).attr("id");
+            $.ajax({
+                type: 'post',
+                url: "/referensi/number_mask/0",
+                data: {
+                    val: $(this).val()
+                },
+                success: function (data) {
+                    $('#' + id).val(data);
+                }
+            });
+        });
+    }
+};
+
+let agama = function () {
+    if ($(".agama").length) {
+        $.ajax({
+            type: 'post',
+            url: "/referensi/list_agama",
+            success: function (data) {
+                $('.agama').html(data);
+            }
+        });
+    }
+};
+
+var loadingToast = function(){
+    $.notify(
+        '<i class="fa fa-bell-o"></i><strong>Loading</strong> page Do not close this page...',
+    {
+        type: "theme",
+        allow_dismiss: true,
+        delay: 2000,
+        showProgressbar: true,
+        timer: 300,
+        animate: {
+        enter: "animated fadeInDown",
+        exit: "animated fadeOutUp",
+        },
+    }
+    );
+}
+
+const loaderHTML = '<center><div class="spinner-grow text-primary" role="status"><span class="sr-only">Loading...</span></div></center>';
+
+let initDatePicker = function(value){
+    flatpickr("#"+value, {
+        altInput: true,
+        altFormat: "d M Y",
+    });
+}
+
+const initTooltip = function(){
+    const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]');
+    const tooltipList = [...tooltipTriggerList].map((tooltipTriggerEl) => new bootstrap.Tooltip(tooltipTriggerEl));
+}
+
+$(document).ready(function () {
+    sel2();
+    number_mask();
+    initTooltip();
+});

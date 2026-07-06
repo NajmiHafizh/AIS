@@ -1,0 +1,29 @@
+// you can add your custom script here
+
+// popover
+let openRightBar = function(html){
+    $('.customizer-contain').addClass("open");
+    $('#c-pills-tabContent').html(html);
+    $('.icon-close').click(function(){
+        $('.customizer-contain').removeClass("open");
+        $('#c-pills-tabContent').html("");
+    });
+};
+
+let openRightBar_700 = function(html){
+    $('.customizer-contain').addClass("open");    
+    $('#c-pills-tabContent').html(html);
+    $(".customizer-contain").css("width", "700px");
+    $(".rightbar-select2").select2({
+        dropdownParent: $(".customizer-contain")
+    });
+    $('.icon-close').click(function(){
+        $('.customizer-contain').removeClass("open");
+        $(".customizer-contain").css("width", "0");
+        $('#c-pills-tabContent').html("");
+       
+    });
+};
+
+
+
